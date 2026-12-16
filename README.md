@@ -1,4 +1,8 @@
-<h1 align="center">Luaria</h1>
+<p align="center">
+  <img src="https://i.ibb.co/DIRECT_LINK_LOGO.png" alt="MetaMethod v1 logo" width="96">
+</p>
+
+<h1 align="center">MetaMethod v1</h1>
 
 <p align="center">
   Luau script executor for the Roblox Android x86_64 client running in Mocktail on Linux.<br>
@@ -21,22 +25,21 @@
 </p>
 
 <p align="center">
-  <img src="docs/img/ui-editor.png" alt="Luaria editor" width="860">
+  <img src="https://i.ibb.co/DIRECT_LINK_EDITOR.png" alt="MetaMethod v1 editor" width="860">
 </p>
 
+> Derived from [VitzS7/luaria](https://github.com/VitzS7/luaria) under the MIT License.  
 > Read the [legal notice](docs/legal-notice.md) before using or contributing.
 
 ## Preview
 
-| Home | Scripts |
+| Home (Aero / Light theme) | Editor (Dark theme) |
 | --- | --- |
-| <img src="docs/img/ui-home.png" alt="Home"> | <img src="docs/img/ui-scripts.png" alt="Scripts"> |
-| **Settings and themes** | **Editor** |
-| <img src="docs/img/ui-settings.png" alt="Settings"> | <img src="docs/img/ui-editor.png" alt="Editor"> |
+| <img src="https://i.ibb.co/DIRECT_LINK_HOME.png" alt="MetaMethod v1 Home"> | <img src="https://i.ibb.co/DIRECT_LINK_EDITOR.png" alt="MetaMethod v1 Editor"> |
 
 ## What is this
 
-Luaria runs Luau scripts inside the Roblox Android x86_64 client, running in Mocktail on Linux. It injects through `ptrace` into the already-open process: no root, no DLL, no modified client. The engine compiles the script with the same Luau release as the client's VM, translates the bytecode to the opcodes of this build, and calls the client's real `luau_load` and `luaD_call`.
+MetaMethod v1 runs Luau scripts inside the Roblox Android x86_64 client running in Mocktail on Linux. It injects through `ptrace` into the already-open process: no root, no DLL, no modified client. The engine compiles the script with the same Luau release as the client's VM, translates the bytecode to the opcodes of this build, and calls the client's real `luau_load` and `luaD_call`.
 
 The project ships a webview UI (served over a local HTTP server on `127.0.0.1`), a GTK4 fallback UI, and a command-line tool.
 
@@ -53,7 +56,7 @@ The project ships a webview UI (served over a local HTTP server on `127.0.0.1`),
 | Item | How to get it |
 | --- | --- |
 | Client open | Mocktail with an experience open (not the menu). `tools/launch.sh <PlaceId>` opens it and waits |
-| `luau-compile` from Luau release 735 | `tools/luau.sh` clones and builds it into `~/.cache/luaria/` |
+| `luau-compile` from Luau release 735 | `tools/luau.sh` clones and builds it |
 | GTK4 and WebKitGTK 6.0 (build only) | A local sysroot (or set `GTK4_SYSROOT`); nothing is installed system-wide |
 | Rust stable | `rustup` |
 
@@ -62,37 +65,35 @@ The engine waits for a real `luaD_call` to hook into. If the client is in the me
 ## Build and install
 
 ```bash
-tools/build.sh                    # luaria (webview UI) + luaria-gtk + luaria-cli
-tools/build.sh --bin luaria-cli   # a single binary
-tools/setup.sh                    # one-time setup: ~/.local + Yama/sudoers (single pkexec prompt)
-tools/instalar.sh                 # installs to ~/.local (bin, icon, .desktop), no root needed
+tools/build.sh                        # metamethod (webview UI) + metamethod-gtk + metamethod-cli
+tools/build.sh --bin metamethod-cli   # a single binary
+tools/setup.sh                        # one-time setup: ~/.local + Yama/sudoers (single pkexec prompt)
+tools/instalar.sh                     # installs to ~/.local (bin, icon, .desktop), no root needed
 ```
 
-Binaries go to `~/.cache/luaria-target/release/` (or `CARGO_TARGET_DIR`). `tools/instalar.sh` puts `luaria` and `luaria-cli` in `~/.local/bin`, plus the `dev.luaria.executor.desktop` launcher and the icon in the hicolor theme.
-
-`tools/setup.sh` does the same install and, once, offers one `pkexec` prompt that sets `kernel.yama.ptrace_scope=0` and writes `/etc/sudoers.d/luaria` (NOPASSWD for `luaria-cli`, needed by the Sober/Flatpak bridge). It is idempotent: `--sem-sistema` skips the privileged part and `--sim` only prints what it would do.
+`tools/setup.sh` runs the same install and, once, offers a single `pkexec` prompt that sets `kernel.yama.ptrace_scope=0` and writes a sudoers rule (`NOPASSWD` for the CLI, needed by the Sober/Flatpak bridge). It is idempotent: `--sem-sistema` skips the privileged part and `--sim` only prints what it would do.
 
 Unit tests (no client needed):
 
 ```bash
-cargo test -p luaria --lib
-cargo test -p luaria --bin luaria
+cargo test -p metamethod --lib
+cargo test -p metamethod --bin metamethod
 ```
 
 Prelude test outside the game, with the Luau REPL (see [docs/contributing-a-function.md](docs/contributing-a-function.md)).
 
 ## Usage
 
-**UI** (`luaria`): a window that serves the UI at `127.0.0.1:<port>`. Editor (CodeMirror 6, tabs, `Ctrl+S`, `Ctrl+F`), file tree, console with script output and a problems tab, Scripts (search, rename, delete), Settings (themes, colors, background, font). The UI reconnects on its own when the client closes and comes back.
+**UI** (`metamethod`): a window that serves the UI at `127.0.0.1:<port>` with `Home` (execution activity heatmap, recent scripts, changelog), `Editor` (CodeMirror 6, multi-tab, `Ctrl+S`, `Ctrl+F`, file tree with `Scripts` / `Workspace` / `AutoExec`, `Output` & `Problems` console with `noise`/`auto` toggles, `Clients` picker), `Scripts`, `Accounts`, and `Settings` (custom themes including dark and Aero/light styles). The UI reconnects on its own when the client closes and comes back.
 
-**CLI** (`luaria-cli`):
+**CLI** (`metamethod-cli`):
 
 ```bash
-luaria-cli exec script.lua              # run on the open client
-luaria-cli exec script.lua --pid=N      # a specific client
-luaria-cli exec script.lua --ficar      # keep serving the host-to-game channel
-luaria-cli opcodes                      # opcode map of this build
-luaria-cli chunk script.lua --mapa=mapa.txt
+metamethod-cli exec script.lua              # run on the open client
+metamethod-cli exec script.lua --pid=N      # a specific client
+metamethod-cli exec script.lua --ficar      # keep serving the host-to-game channel
+metamethod-cli opcodes                      # opcode map of this build
+metamethod-cli chunk script.lua --mapa=mapa.txt
 ```
 
 The other subcommands (`resolve`, `fn`, `xrefs`, `strings`...) are binary analysis tools used during development.
@@ -108,7 +109,7 @@ tools/test_exec.sh scripts/teste_print.lua LUARIA_OK_1
 A summary of what is implemented (the exact list is in `assets/prelude.lua`; what is pending is in `docs/limitations.md`):
 
 - Base: `loadstring` (literal inlined; dynamic strings go through the Luau interpreter), `getgenv` wired to the script's globals, `identifyexecutor`, `setclipboard`, `request`/`http_request` through the host-to-game channel.
-- Files: `writefile`, `readfile`, `isfile`, `isfolder`, `makefolder`, `delfile`, `delfolder`, `listfiles`, `appendfile` (stored in `~/.config/luaria/Workspace/`).
+- Files: `writefile`, `readfile`, `isfile`, `isfolder`, `makefolder`, `delfile`, `delfolder`, `listfiles`, `appendfile` (stored in the `Workspace/` directory).
 - Crypt (hashes, AES in non-GCM modes, base64), `lz4compress`/`lz4decompress`.
 - Metatables: `getrawmetatable`, `setrawmetatable`, `setreadonly` (through natives in the stub).
 - Introspection: `debug.getinfo`, `debug.getconstant(s)`, `debug.getupvalue(s)`, `getgc`, `getinstances`, `getnilinstances`.
@@ -127,8 +128,8 @@ See [docs/limitations.md](docs/limitations.md). The main ones: long scripts free
 ## Testing
 
 ```bash
-cargo test -p luaria --lib
-cargo test -p luaria --bin luaria
+cargo test -p metamethod --lib
+cargo test -p metamethod --bin metamethod
 sed -e '/^--@@PRELUDE@@/r assets/prelude.lua' -e '/^--@@PRELUDE@@/r assets/loadstring.lua' \
     scripts/teste_prelude.lua > /tmp/p.lua && luau /tmp/p.lua
 ```
@@ -137,7 +138,7 @@ The last test prints `OK n/n`. Integration tests (`tools/test_exec.sh`, `tools/u
 
 ## UI development
 
-`LUARIA_DEV=1 luaria` reads `assets/ui/` from disk (run it from the repository root), so CSS and JS changes apply without recompiling. The CodeMirror bundle (`assets/ui/app.js`) is committed; regenerate it with:
+Run with the dev flag from the repository root (`LUARIA_DEV=1` / `METAMETHOD_DEV=1`, depending on your env var config) to read `assets/ui/` from disk so CSS and JS changes apply without recompiling. The CodeMirror bundle (`assets/ui/app.js`) is committed; regenerate it with:
 
 ```bash
 cd assets/ui && npm ci && npm run build
@@ -147,14 +148,14 @@ cd assets/ui && npm ci && npm run build
 
 | Path | What it is |
 | --- | --- |
-| `crates/luaria/src/engine.rs` | engine: connection, loading, remote calls |
-| `crates/luaria/src/opcodes.rs` | Luau dump reading and opcode translation |
-| `crates/luaria/src/hook.rs`, `nativas.rs` | x86-64 stub and client natives |
-| `crates/luaria/src/ponte*.rs` | host-game channel (shared-memory ring) |
-| `crates/luaria/src/prelude.rs`, `assets/prelude.lua` | executor API |
-| `crates/luaria/src/bin/ui_web.rs`, `bin/ui_web/` | webview UI, local server, state and API |
-| `crates/luaria/src/bin/ui.rs` | pure GTK4 UI (`luaria-gtk` binary, fallback) |
-| `crates/luaria/src/bin/cli.rs` | `luaria-cli` |
+| `crates/metamethod/src/engine.rs` | engine: connection, loading, remote calls |
+| `crates/metamethod/src/opcodes.rs` | Luau dump reading and opcode translation |
+| `crates/metamethod/src/hook.rs`, `nativas.rs` | x86-64 stub and client natives |
+| `crates/metamethod/src/ponte*.rs` | host-game channel (shared-memory ring) |
+| `crates/metamethod/src/prelude.rs`, `assets/prelude.lua` | executor API |
+| `crates/metamethod/src/bin/ui_web.rs`, `bin/ui_web/` | webview UI, local server, state and API |
+| `crates/metamethod/src/bin/ui.rs` | pure GTK4 UI (`metamethod-gtk` binary, fallback) |
+| `crates/metamethod/src/bin/cli.rs` | `metamethod-cli` |
 | `assets/ui/` | UI HTML, CSS and JS |
 | `scripts/` | Lua test scripts and the UNC test |
 | `tools/` | build, installation, integration tests |
@@ -166,11 +167,11 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) first. Contributions must follow the [Co
 
 ## License and third-party code
 
-Code is licensed under [MIT](LICENSE). Third-party libraries and their license texts are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Code is licensed under [MIT](LICENSE), originally derived from [VitzS7/luaria](https://github.com/VitzS7/luaria) (Luaria contributors). Third-party libraries and their license texts are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Releases and binaries
 
-We do not distribute precompiled binaries. Official releases are published only in this repository. If you find an executable "of Luaria" on another site, fork or release, be suspicious: it is not ours.
+We do not distribute precompiled binaries. Official releases are published only in this repository. If you find an executable claiming to be MetaMethod v1 on another site, fork or release, be suspicious: it is not ours.
 
 ## Disclaimer
 
