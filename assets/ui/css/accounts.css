@@ -1,0 +1,218 @@
+.accounts-wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px 24px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.accounts-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.accounts-topo h1 {
+  margin: 2px 0 0;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.accounts-topo-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.accounts-card {
+  background: var(--painel, rgba(24, 28, 36, 0.72));
+  border: 1px solid var(--borda, rgba(255, 255, 255, 0.08));
+  border-radius: var(--raio, 12px);
+  padding: 16px 18px;
+  backdrop-filter: blur(var(--desfoque, 14px));
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.accounts-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.accounts-card-head h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.accounts-toggles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+}
+
+.acc-toggle {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+}
+
+.acc-toggle strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.acc-toggle span {
+  display: block;
+  font-size: 11.5px;
+  opacity: 0.72;
+  margin-top: 2px;
+}
+
+.acc-toggle input[type="checkbox"] {
+  margin-top: 2px;
+  accent-color: var(--destaque, #8cc4d4);
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.acc-place-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.acc-place-row label {
+  font-size: 12.5px;
+  opacity: 0.85;
+}
+
+.acc-input {
+  flex: 1 1 220px;
+  min-width: 160px;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  color: inherit;
+  padding: 7px 10px;
+  font-size: 13px;
+}
+
+.acc-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.acc-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.acc-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 13px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.acc-ident {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 220px;
+}
+
+.acc-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.acc-avatar img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.acc-nome {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.acc-meta {
+  font-size: 11.5px;
+  opacity: 0.72;
+  margin-top: 2px;
+}
+
+.acc-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.acc-badge {
+  font-size: 10.5px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.acc-badge.ok {
+  background: rgba(74, 222, 128, 0.16);
+  color: #86efac;
+}
+
+.acc-badge.warn {
+  background: rgba(250, 204, 21, 0.15);
+  color: #fde047;
+}
+
+.acc-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.acc-vazio {
+  font-size: 13px;
+  opacity: 0.65;
+  margin: 4px 0;
+}

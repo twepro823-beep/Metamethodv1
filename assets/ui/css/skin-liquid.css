@@ -1,0 +1,429 @@
+/* Skin Liquid Glass escuro: vidro translúcido sobre um fundo quase preto com
+   brilhos aurora suaves atrás. Dados em superfícies escuras mais opacas;
+   navegação e botões flutuando leves, com brilho especular nas bordas. */
+
+body[data-skin="liquid"] {
+  --raio: 20px;
+  --desfoque: 22px;
+  --fonte-ui: -apple-system, "SF Pro Text", system-ui, "Segoe UI", sans-serif;
+  --fonte-titulo: -apple-system, "SF Pro Display", system-ui, "Segoe UI", sans-serif;
+  --altura-barra: 62px;
+  color-scheme: dark;
+}
+
+/* Fundo: preto profundo + halos aurora (índigo, teal, violeta). */
+body[data-skin="liquid"] .fundo {
+  background:
+    radial-gradient(55% 48% at 14% 8%, rgba(255, 255, 255, 0.1), transparent 62%),
+    radial-gradient(48% 52% at 86% 16%, rgba(255, 255, 255, 0.07), transparent 65%),
+    radial-gradient(52% 55% at 78% 92%, rgba(255, 255, 255, 0.08), transparent 65%),
+    radial-gradient(42% 46% at 8% 88%, rgba(255, 255, 255, 0.05), transparent 65%),
+    linear-gradient(160deg, #000000 0%, #0a0a0a 52%, #050505 100%);
+}
+
+body[data-skin="liquid"] .fundo::before {
+  opacity: 0;
+}
+
+/* Barra: o vidro mais leve da tela. */
+body[data-skin="liquid"] .barra {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.1),
+    rgba(255, 255, 255, 0.045) 55%,
+    rgba(255, 255, 255, 0.07)
+  );
+  -webkit-backdrop-filter: blur(22px) saturate(100%) brightness(1.12);
+  backdrop-filter: blur(22px) saturate(100%) brightness(1.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.05),
+    0 10px 34px rgba(0, 0, 0, 0.4);
+}
+
+body[data-skin="liquid"] .marca-nome {
+  color: #f5f5f5;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+body[data-skin="liquid"] .marca-versao {
+  color: #9a9a9a;
+}
+
+/* Nav em pílula de vidro leve; o marcador é a lente que desliza por baixo. */
+body[data-skin="liquid"] .nav {
+  padding: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.04));
+  -webkit-backdrop-filter: blur(20px) saturate(100%) brightness(1.1);
+  backdrop-filter: blur(20px) saturate(100%) brightness(1.1);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.25),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.06),
+    0 10px 30px rgba(0, 0, 0, 0.42);
+}
+
+body[data-skin="liquid"] .nav-marcador {
+  top: 4px;
+  bottom: 4px;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.24) 0%,
+    rgba(255, 255, 255, 0.1) 48%,
+    rgba(255, 255, 255, 0.14) 100%
+  );
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.55),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.12),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.18),
+    0 6px 18px rgba(0, 0, 0, 0.4);
+  transition:
+    transform 380ms cubic-bezier(0.32, 0.72, 0, 1),
+    width 380ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+body[data-skin="liquid"] .nav-item {
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  color: #adadad;
+  font-size: 14px;
+  font-weight: 500;
+  transition:
+    color 240ms cubic-bezier(0.32, 0.72, 0, 1),
+    transform 240ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+body[data-skin="liquid"] .nav-item .icone {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.6;
+}
+
+body[data-skin="liquid"] .nav-item:hover {
+  color: #ededed;
+}
+
+body[data-skin="liquid"] .nav-item:active {
+  transform: scale(0.97);
+}
+
+body[data-skin="liquid"] .nav-item.ativo {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+body[data-skin="liquid"] .conexao {
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.05));
+  -webkit-backdrop-filter: blur(18px) saturate(100%);
+  backdrop-filter: blur(18px) saturate(100%);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.28);
+  color: #c4c4c4;
+}
+
+body[data-skin="liquid"] .btn-janela {
+  width: 38px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.05));
+  -webkit-backdrop-filter: blur(14px) saturate(100%);
+  backdrop-filter: blur(14px) saturate(100%);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.28);
+  color: #c4c4c4;
+}
+
+body[data-skin="liquid"] .btn-janela.fechar:hover {
+  background: linear-gradient(180deg, #ffffff, #d4d4d4);
+  color: #000000;
+  box-shadow:
+    inset 0 1px 1px #ffffff,
+    0 6px 20px rgba(255, 255, 255, 0.35);
+}
+
+/* Painéis de dados: vidro escuro, meio do caminho entre leve e opaco. */
+body[data-skin="liquid"] .painel,
+body[data-skin="liquid"] .cartao,
+body[data-skin="liquid"] .grupo,
+body[data-skin="liquid"] .ajustes-menu,
+body[data-skin="liquid"] .editor-tema,
+body[data-skin="liquid"] .modal,
+body[data-skin="liquid"] .menu {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0) 40%),
+    linear-gradient(180deg, rgba(32, 32, 32, 0.72), rgba(16, 16, 16, 0.78));
+  -webkit-backdrop-filter: blur(24px) saturate(100%) brightness(1.06);
+  backdrop-filter: blur(24px) saturate(100%) brightness(1.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--raio);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.2),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.04),
+    0 18px 48px rgba(0, 0, 0, 0.48);
+}
+
+/* Editor/console: os mais opacos — código lê primeiro. */
+body[data-skin="liquid"] .area-editor,
+body[data-skin="liquid"] .console {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0) 34%),
+    linear-gradient(180deg, rgba(15, 15, 15, 0.92), rgba(10, 10, 10, 0.9));
+  -webkit-backdrop-filter: blur(26px) saturate(100%);
+  backdrop-filter: blur(26px) saturate(100%);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.14),
+    0 16px 42px rgba(0, 0, 0, 0.5);
+}
+
+body[data-skin="liquid"] .arquivos {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0) 38%),
+    linear-gradient(180deg, rgba(27, 27, 27, 0.82), rgba(15, 15, 15, 0.84));
+  -webkit-backdrop-filter: blur(24px) saturate(100%);
+  backdrop-filter: blur(24px) saturate(100%);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.18),
+    0 18px 48px rgba(0, 0, 0, 0.48);
+}
+
+body[data-skin="liquid"] .cartao {
+  transition:
+    transform 320ms cubic-bezier(0.32, 0.72, 0, 1),
+    box-shadow 320ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+body[data-skin="liquid"] .cartao:hover,
+body[data-skin="liquid"] .cartao:focus-visible {
+  transform: translateY(-3px);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.3),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+    0 24px 56px rgba(0, 0, 0, 0.55);
+}
+
+body[data-skin="liquid"] .aba {
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 12px 12px 0 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.04));
+  -webkit-backdrop-filter: blur(18px) saturate(100%);
+  backdrop-filter: blur(18px) saturate(100%);
+  color: #9a9a9a;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.18);
+}
+
+body[data-skin="liquid"] .aba.ativa {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.08));
+  color: #ffffff;
+  font-weight: 600;
+}
+
+body[data-skin="liquid"] .arquivos-aba {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px 10px 0 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.07));
+  color: #f0f0f0;
+  font-weight: 600;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.3);
+}
+
+body[data-skin="liquid"] .console-topo {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+body[data-skin="liquid"] .aba-console.ativo {
+  border-radius: 8px 8px 0 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.08));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* Botões: vidro escuro especular, alvos de 44px; primário em azul vivo. */
+body[data-skin="liquid"] .btn {
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0.06) 50%,
+    rgba(255, 255, 255, 0.1) 100%
+  );
+  -webkit-backdrop-filter: blur(18px) saturate(100%) brightness(1.08);
+  backdrop-filter: blur(18px) saturate(100%) brightness(1.08);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.32),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.06),
+    0 8px 22px rgba(0, 0, 0, 0.4);
+  color: #ededed;
+  font-weight: 500;
+  transition:
+    transform 240ms cubic-bezier(0.32, 0.72, 0, 1),
+    box-shadow 240ms cubic-bezier(0.32, 0.72, 0, 1),
+    background 240ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+body[data-skin="liquid"] .btn:hover:not(:disabled) {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0.1) 50%,
+    rgba(255, 255, 255, 0.16) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.4),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.08),
+    0 12px 30px rgba(0, 0, 0, 0.48);
+}
+
+body[data-skin="liquid"] .btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+body[data-skin="liquid"] .btn-icone {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.05));
+  -webkit-backdrop-filter: blur(14px) saturate(100%);
+  backdrop-filter: blur(14px) saturate(100%);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.28);
+  color: #c4c4c4;
+}
+
+body[data-skin="liquid"] .btn-primario,
+body[data-skin="liquid"] #btn-executar {
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: linear-gradient(180deg, #ffffff 0%, #e6e6e6 48%, #cfcfcf 100%);
+  -webkit-backdrop-filter: blur(18px) saturate(100%);
+  backdrop-filter: blur(18px) saturate(100%);
+  color: #000000;
+  font-weight: 600;
+  text-shadow: none;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.55),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.15),
+    0 10px 28px rgba(255, 255, 255, 0.3);
+}
+
+body[data-skin="liquid"] .btn-primario:hover:not(:disabled),
+body[data-skin="liquid"] #btn-executar:hover:not(:disabled) {
+  background: linear-gradient(180deg, #ffffff 0%, #f2f2f2 48%, #dedede 100%);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.65),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.2),
+    0 14px 36px rgba(255, 255, 255, 0.4);
+}
+
+/* Campos escuros com foco em azul suave. */
+body[data-skin="liquid"] :where(input[type="text"], input:not([type]), input[type="url"], input[type="search"], select) {
+  min-height: 40px;
+  background: rgba(255, 255, 255, 0.07);
+  -webkit-backdrop-filter: blur(14px) saturate(100%);
+  backdrop-filter: blur(14px) saturate(100%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.12);
+  color: #f0f0f0;
+}
+
+body[data-skin="liquid"] input:focus,
+body[data-skin="liquid"] select:focus,
+body[data-skin="liquid"] .campo-busca:focus-within {
+  border-color: rgba(255, 255, 255, 0.55);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.12),
+    0 0 0 4px rgba(255, 255, 255, 0.16);
+}
+
+body[data-skin="liquid"] .campo-busca {
+  min-height: 40px;
+  background: rgba(255, 255, 255, 0.07);
+  -webkit-backdrop-filter: blur(14px) saturate(100%);
+  backdrop-filter: blur(14px) saturate(100%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.12);
+  color: #9a9a9a;
+}
+
+/* Segmentado, chips e menu: trilhos claros sobre o escuro. */
+body[data-skin="liquid"] .segmentado {
+  padding: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.04));
+  -webkit-backdrop-filter: blur(16px) saturate(100%);
+  backdrop-filter: blur(16px) saturate(100%);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.22);
+}
+
+body[data-skin="liquid"] .segmentado button {
+  min-height: 34px;
+  padding: 0 14px;
+  color: #adadad;
+}
+
+body[data-skin="liquid"] .segmentado button.ativo {
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.1));
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.4),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+body[data-skin="liquid"] .chip {
+  min-height: 32px;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.05));
+  -webkit-backdrop-filter: blur(12px) saturate(100%);
+  backdrop-filter: blur(12px) saturate(100%);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.22);
+  color: #adadad;
+}
+
+body[data-skin="liquid"] .chip.ativo {
+  background: linear-gradient(180deg, #ffffff, #cfcfcf);
+  border-color: rgba(255, 255, 255, 0.35);
+  color: #000000;
+  font-weight: 600;
+  box-shadow:
+    inset 0 1px 1px #ffffff,
+    0 6px 18px rgba(255, 255, 255, 0.3);
+}
+
+body[data-skin="liquid"] .ajustes-item {
+  min-height: 44px;
+  border-radius: 12px;
+  color: #adadad;
+  transition:
+    background 240ms cubic-bezier(0.32, 0.72, 0, 1),
+    color 240ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+body[data-skin="liquid"] .ajustes-item.ativo {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.09));
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.35),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.13);
+  color: #ffffff;
+  font-weight: 600;
+}

@@ -1,0 +1,10 @@
+target/
+cache/
+http/
+node_modules/
+*.log
+*.tar.zst
+.env
+.token
+*.bak
+.DS_Store

@@ -1,0 +1,432 @@
+/* Skin Frutiger Aero: Windows Vista de verdade.
+   Vidro translúcido com blur sobre o papel de parede aurora, brilho no topo
+   dos botões (o "gelo" do Aqua/Aero), cantos pequenos e ícones 3D brilhantes
+   do pack Vista em /frutiger/icones/. Só aparência: layout fica o mesmo. */
+
+body[data-skin="frutiger"] {
+  --raio: 8px;
+  --desfoque: 16px;
+  --fonte-ui: "Segoe UI", "IBM Plex Sans", system-ui, sans-serif;
+}
+
+/* O aurora do Vista (img36) já é saturado; um empurrão a mais fecha o clima. */
+body[data-skin="frutiger"] .fundo::before {
+  filter: blur(calc(var(--fundo-desfoque))) saturate(1.25);
+}
+
+/* Barra de título: vidro claro com o brilho do Aero e texto com halo. */
+body[data-skin="frutiger"] .barra {
+  background: linear-gradient(
+    180deg,
+    rgba(235, 248, 255, 0.62) 0%,
+    rgba(190, 226, 250, 0.42) 48%,
+    rgba(140, 198, 240, 0.38) 52%,
+    rgba(175, 218, 248, 0.5) 100%
+  );
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  backdrop-filter: blur(18px) saturate(1.5);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 1px 10px rgba(20, 80, 130, 0.35);
+}
+
+body[data-skin="frutiger"] .marca-nome {
+  color: #083a63;
+  text-shadow:
+    0 0 7px rgba(255, 255, 255, 0.95),
+    0 1px 1px rgba(255, 255, 255, 0.9);
+}
+
+body[data-skin="frutiger"] .marca-versao {
+  color: #2c5d84;
+  text-shadow: 0 1px 1px rgba(255, 255, 255, 0.8);
+}
+
+/* Navegação em pílula de vidro, como a barra de tarefas do Vista. */
+body[data-skin="frutiger"] .nav {
+  border: 1px solid rgba(70, 140, 195, 0.65);
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(155, 208, 243, 0.4));
+  -webkit-backdrop-filter: blur(12px) saturate(1.4);
+  backdrop-filter: blur(12px) saturate(1.4);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(90, 160, 215, 0.35),
+    0 2px 8px rgba(15, 70, 115, 0.3);
+}
+
+body[data-skin="frutiger"] .nav-marcador {
+  border-radius: 7px;
+  background: linear-gradient(180deg, #ffffff 0%, #c9edff 45%, #6fc0ee 52%, #a5dcfb 100%);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    inset 0 0 0 1px rgba(38, 113, 173, 0.8),
+    0 1px 4px rgba(15, 70, 115, 0.35);
+}
+
+body[data-skin="frutiger"] .nav-item {
+  border-radius: 7px;
+  color: #0e4268;
+  text-shadow: 0 1px 1px rgba(255, 255, 255, 0.75);
+}
+
+body[data-skin="frutiger"] .nav-item.ativo {
+  color: #042a47;
+  font-weight: 600;
+}
+
+/* Ícones 3D do pack Vista no lugar do traço fino do sprite. */
+body[data-skin="frutiger"] .nav-item .icone,
+body[data-skin="frutiger"] .ajustes-item .icone,
+body[data-skin="frutiger"] .painel-topo h2 .icone,
+body[data-skin="frutiger"] #btn-executar .icone,
+body[data-skin="frutiger"] #btn-limpar-editor .icone,
+body[data-skin="frutiger"] #btn-abrir .icone,
+body[data-skin="frutiger"] #btn-clientes .icone,
+body[data-skin="frutiger"] .arquivos-aba .icone,
+body[data-skin="frutiger"] .campo-busca .icone {
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  filter: drop-shadow(0 1px 1px rgba(10, 60, 100, 0.45));
+}
+
+body[data-skin="frutiger"] .nav-item .icone use,
+body[data-skin="frutiger"] .ajustes-item .icone use,
+body[data-skin="frutiger"] .painel-topo h2 .icone use,
+body[data-skin="frutiger"] #btn-executar .icone use,
+body[data-skin="frutiger"] #btn-limpar-editor .icone use,
+body[data-skin="frutiger"] #btn-abrir .icone use,
+body[data-skin="frutiger"] #btn-clientes .icone use,
+body[data-skin="frutiger"] .arquivos-aba .icone use,
+body[data-skin="frutiger"] .campo-busca .icone use {
+  display: none;
+}
+
+body[data-skin="frutiger"] .nav-item .icone {
+  width: 21px;
+  height: 21px;
+}
+
+body[data-skin="frutiger"] .nav-item[data-ir="home"] .icone {
+  background-image: url("/frutiger/icones/home.png");
+}
+
+body[data-skin="frutiger"] .nav-item[data-ir="editor"] .icone {
+  background-image: url("/frutiger/icones/editor.png");
+}
+
+body[data-skin="frutiger"] .nav-item[data-ir="scripts"] .icone {
+  background-image: url("/frutiger/icones/scripts.png");
+}
+
+body[data-skin="frutiger"] .nav-item[data-ir="accounts"] .icone {
+  background-image: url("/frutiger/icones/accounts.png");
+}
+
+body[data-skin="frutiger"] .nav-item[data-ir="settings"] .icone {
+  background-image: url("/frutiger/icones/settings.png");
+}
+
+body[data-skin="frutiger"] .ajustes-item .icone {
+  width: 20px;
+  height: 20px;
+}
+
+body[data-skin="frutiger"] .ajustes-item[data-secao="interface"] .icone {
+  background-image: url("/frutiger/icones/interface.png");
+}
+
+body[data-skin="frutiger"] .ajustes-item[data-secao="editor"] .icone {
+  background-image: url("/frutiger/icones/editor.png");
+}
+
+body[data-skin="frutiger"] .ajustes-item[data-secao="cliente"] .icone {
+  background-image: url("/frutiger/icones/clients.png");
+}
+
+body[data-skin="frutiger"] .ajustes-item[data-secao="mcp"] .icone {
+  background-image: url("/frutiger/icones/globe.png");
+}
+
+body[data-skin="frutiger"] .ajustes-item[data-secao="atalhos"] .icone {
+  background-image: url("/frutiger/icones/monitor.png");
+}
+
+body[data-skin="frutiger"] .ajustes-item[data-secao="temas"] .icone {
+  background-image: url("/frutiger/icones/palette.png");
+}
+
+body[data-skin="frutiger"] .atividade .painel-topo h2 .icone {
+  width: 22px;
+  height: 22px;
+  background-image: url("/frutiger/icones/refresh.png");
+}
+
+body[data-skin="frutiger"] .recentes .painel-topo h2 .icone {
+  width: 22px;
+  height: 22px;
+  background-image: url("/frutiger/icones/clock.png");
+}
+
+body[data-skin="frutiger"] .changelog .painel-topo h2 .icone {
+  width: 22px;
+  height: 22px;
+  background-image: url("/frutiger/icones/changelog.png");
+}
+
+body[data-skin="frutiger"] #btn-executar .icone {
+  width: 18px;
+  height: 18px;
+  background-image: url("/frutiger/icones/play.png");
+}
+
+body[data-skin="frutiger"] #btn-limpar-editor .icone {
+  width: 18px;
+  height: 18px;
+  background-image: url("/frutiger/icones/trash.png");
+}
+
+body[data-skin="frutiger"] #btn-abrir .icone {
+  width: 18px;
+  height: 18px;
+  background-image: url("/frutiger/icones/folder.png");
+}
+
+body[data-skin="frutiger"] #btn-clientes .icone {
+  width: 19px;
+  height: 19px;
+  background-image: url("/frutiger/icones/clients.png");
+}
+
+body[data-skin="frutiger"] .arquivos-aba .icone {
+  width: 19px;
+  height: 19px;
+  background-image: url("/frutiger/icones/folder.png");
+}
+
+body[data-skin="frutiger"] .campo-busca .icone {
+  width: 18px;
+  height: 18px;
+  background-image: url("/frutiger/icones/search.png");
+}
+
+/* Painéis de vidro: o coração do Aero. Fundo claro translúcido, borda dupla
+   (halo branco por dentro, azul por fora) e sombra suave sobre o aurora. */
+body[data-skin="frutiger"] .painel,
+body[data-skin="frutiger"] .area-editor,
+body[data-skin="frutiger"] .console,
+body[data-skin="frutiger"] .arquivos,
+body[data-skin="frutiger"] .cartao,
+body[data-skin="frutiger"] .grupo,
+body[data-skin="frutiger"] .ajustes-menu,
+body[data-skin="frutiger"] .editor-tema,
+body[data-skin="frutiger"] .modal,
+body[data-skin="frutiger"] .menu {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(212, 238, 252, 0.62));
+  -webkit-backdrop-filter: blur(16px) saturate(1.35);
+  backdrop-filter: blur(16px) saturate(1.35);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 0 0 1px rgba(85, 155, 210, 0.35),
+    0 10px 28px rgba(8, 55, 95, 0.35);
+}
+
+body[data-skin="frutiger"] .console-topo {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(200, 231, 250, 0.65));
+  border-bottom: 1px solid rgba(110, 165, 210, 0.55);
+}
+
+body[data-skin="frutiger"] .cartao:hover,
+body[data-skin="frutiger"] .cartao:focus-visible {
+  border-color: rgba(255, 255, 255, 0.95);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    inset 0 0 0 1px rgba(45, 135, 200, 0.65),
+    0 0 12px rgba(85, 190, 250, 0.65),
+    0 10px 28px rgba(8, 55, 95, 0.35);
+}
+
+/* Abas de documento do Vista: ativas coladas no miolo branco do editor. */
+body[data-skin="frutiger"] .aba {
+  border-color: rgba(95, 150, 200, 0.7);
+  border-bottom: 0;
+  border-radius: 7px 7px 0 0;
+  background: linear-gradient(180deg, #fdfefe 0%, #cfe7fa 48%, #a9d2f2 52%, #c9e4f9 100%);
+  color: #144a73;
+  box-shadow: inset 0 1px 0 #ffffff;
+}
+
+body[data-skin="frutiger"] .aba.ativa {
+  border-color: rgba(70, 135, 195, 0.8);
+  border-bottom: 0;
+  background: linear-gradient(180deg, #ffffff 0%, #ffffff 55%, #eef8ff 100%);
+  color: #063a5e;
+}
+
+body[data-skin="frutiger"] .arquivos-aba {
+  padding: 4px 14px;
+  border: 1px solid rgba(95, 150, 200, 0.7);
+  border-radius: 7px 7px 0 0;
+  background: linear-gradient(180deg, #ffffff 0%, #d5edfd 48%, #aed8f6 52%, #cde9fb 100%);
+  color: #063a5e;
+  box-shadow: inset 0 1px 0 #ffffff;
+}
+
+body[data-skin="frutiger"] .aba-console.ativo {
+  border-radius: 5px 5px 0 0;
+  background: linear-gradient(180deg, #ffffff, #cfe9fb);
+  box-shadow: inset 0 0 0 1px rgba(95, 150, 200, 0.7);
+}
+
+/* Botões com o brilho clássico: faixa branca no topo, cor saturada embaixo. */
+body[data-skin="frutiger"] .btn {
+  border: 1px solid #6d9fc6;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #ffffff 0%, #e9f5fd 45%, #c2e1f8 52%, #d9eefb 100%);
+  color: #0b3f66;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 1px 3px rgba(15, 70, 115, 0.3);
+}
+
+body[data-skin="frutiger"] .btn:hover:not(:disabled) {
+  background: linear-gradient(180deg, #ffffff 0%, #d9f1ff 45%, #9fd7fa 52%, #bfe9ff 100%);
+  border-color: #3d86c2;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 0 8px rgba(90, 195, 255, 0.75),
+    0 1px 3px rgba(15, 70, 115, 0.3);
+}
+
+body[data-skin="frutiger"] .btn:active:not(:disabled) {
+  background: linear-gradient(180deg, #bfe3fa 0%, #8fcbf5 50%, #a5d9fb 100%);
+  box-shadow: inset 0 1px 3px rgba(15, 70, 115, 0.35);
+}
+
+body[data-skin="frutiger"] .btn-primario {
+  border-color: #2273ad;
+  background: linear-gradient(180deg, #f4fcff 0%, #a8dcfb 45%, #54b0e8 52%, #8ed2f8 100%);
+  color: #03304f;
+  text-shadow: 0 1px 1px rgba(255, 255, 255, 0.6);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 1px 4px rgba(15, 70, 115, 0.4);
+}
+
+body[data-skin="frutiger"] .btn-primario:hover:not(:disabled) {
+  background: linear-gradient(180deg, #ffffff 0%, #c2e9ff 45%, #74c2f2 52%, #a8defc 100%);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 0 10px rgba(90, 195, 255, 0.85),
+    0 1px 4px rgba(15, 70, 115, 0.4);
+}
+
+/* Execute: o verde gelado do media player da época. */
+body[data-skin="frutiger"] #btn-executar {
+  border-color: #35801c;
+  background: linear-gradient(180deg, #f6ffec 0%, #b9ec8f 45%, #62bd38 52%, #8ede5f 100%);
+  color: #ffffff;
+  font-weight: 600;
+  text-shadow: 0 1px 2px rgba(20, 70, 0, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 1px 4px rgba(30, 90, 10, 0.45);
+}
+
+body[data-skin="frutiger"] #btn-executar:hover:not(:disabled) {
+  background: linear-gradient(180deg, #ffffff 0%, #cdf5a4 45%, #79d44c 52%, #a5eb79 100%);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 0 10px rgba(150, 230, 100, 0.8),
+    0 1px 4px rgba(30, 90, 10, 0.45);
+}
+
+/* Botões de janela: minimizar/maximizar em vidro, fechar no vermelho do Vista. */
+body[data-skin="frutiger"] .btn-janela {
+  border: 1px solid rgba(70, 130, 180, 0.65);
+  border-radius: 5px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(170, 214, 246, 0.6));
+  color: #14507e;
+  box-shadow: inset 0 1px 0 #ffffff;
+}
+
+body[data-skin="frutiger"] .btn-janela.fechar {
+  background: linear-gradient(180deg, #fbe3d8 0%, #f2a183 48%, #dd5f3a 52%, #ee8663 100%);
+  border-color: #a83c22;
+  color: #ffffff;
+}
+
+body[data-skin="frutiger"] .btn-janela.fechar:hover {
+  background: linear-gradient(180deg, #fff2ea 0%, #f7b699 48%, #ea734d 52%, #f79a7a 100%);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    0 0 8px rgba(240, 110, 70, 0.8);
+}
+
+/* Campos no estilo Vista: caixa de texto branca com borda azulada. */
+body[data-skin="frutiger"] :where(input[type="text"], input:not([type]), input[type="url"], input[type="search"], select) {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: #7aa7c8;
+  border-radius: 5px;
+  box-shadow: inset 0 1px 2px rgba(60, 120, 170, 0.18);
+}
+
+body[data-skin="frutiger"] input:focus,
+body[data-skin="frutiger"] select:focus,
+body[data-skin="frutiger"] .campo-busca:focus-within {
+  border-color: #3d97dd;
+  box-shadow:
+    inset 0 1px 2px rgba(60, 120, 170, 0.15),
+    0 0 7px rgba(90, 190, 255, 0.7);
+}
+
+body[data-skin="frutiger"] .campo-busca {
+  background: rgba(255, 255, 255, 0.8);
+  border-color: #7aa7c8;
+  border-radius: 5px;
+  box-shadow: inset 0 1px 2px rgba(60, 120, 170, 0.18);
+}
+
+/* Segmentado e chips: trilho de vidro, seleção aqua brilhante. */
+body[data-skin="frutiger"] .segmentado {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(185, 222, 248, 0.55));
+  border-color: rgba(95, 150, 200, 0.75);
+  border-radius: 6px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+body[data-skin="frutiger"] .segmentado button.ativo {
+  background: linear-gradient(180deg, #ffffff 0%, #aedcfb 48%, #6db9ec 52%, #9ad6fa 100%);
+  border-radius: 4px;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    inset 0 0 0 1px rgba(38, 113, 173, 0.7);
+  color: #03304f;
+}
+
+body[data-skin="frutiger"] .chip.ativo {
+  background: linear-gradient(180deg, #ffffff 0%, #aedcfb 48%, #6db9ec 52%, #9ad6fa 100%);
+  border-color: #2671ad;
+  color: #03304f;
+  box-shadow: inset 0 1px 0 #ffffff;
+}
+
+/* Item ativo do menu de ajustes no mesmo aqua da navegação. */
+body[data-skin="frutiger"] .ajustes-item.ativo {
+  background: linear-gradient(180deg, #ffffff 0%, #c9edff 45%, #6fc0ee 52%, #a5dcfb 100%);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    inset 0 0 0 1px rgba(38, 113, 173, 0.7);
+  color: #03304f;
+}
+
+body[data-skin="frutiger"] .conexao {
+  border-color: rgba(70, 140, 195, 0.7);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.75), rgba(180, 222, 249, 0.55));
+  color: #0d4268;
+  box-shadow: inset 0 1px 0 #ffffff;
+  text-shadow: 0 1px 1px rgba(255, 255, 255, 0.7);
+}
