@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://i.ibb.co/DIRECT_LINK_LOGO.png" alt="MetaMethod v1 logo" width="96">
+  <img src="https://i.ibb.co/Lbhd9j3/metamethod.jpg" alt="MetaMethod v1 logo" width="96">
 </p>
 
 <h1 align="center">MetaMethod v1</h1>
@@ -25,7 +25,7 @@
 </p>
 
 <p align="center">
-  <img src="https://i.ibb.co/DIRECT_LINK_EDITOR.png" alt="MetaMethod v1 editor" width="860">
+  <img src="https://i.ibb.co/jPXMJFzb/Sem-t-tulo2.png" alt="MetaMethod v1 editor" width="860">
 </p>
 
 > Derived from [VitzS7/luaria](https://github.com/VitzS7/luaria) under the MIT License.  
@@ -35,7 +35,7 @@
 
 | Home (Aero / Light theme) | Editor (Dark theme) |
 | --- | --- |
-| <img src="https://i.ibb.co/DIRECT_LINK_HOME.png" alt="MetaMethod v1 Home"> | <img src="https://i.ibb.co/DIRECT_LINK_EDITOR.png" alt="MetaMethod v1 Editor"> |
+| <img src="https://i.ibb.co/Hf1jcdhW/Sem-t-tulo.png" alt="MetaMethod v1 Home"> | <img src="https://i.ibb.co/jPXMJFzb/Sem-t-tulo2.png" alt="MetaMethod v1 Editor"> |
 
 ## What is this
 
