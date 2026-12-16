@@ -45,7 +45,7 @@ The project ships a webview UI (served over a local HTTP server on `127.0.0.1`),
 
 ## Status
 
-- **UNC: 58/83** on the last live measurement (25 failures). We do not promise 100%.
+- **UNC: 70/83** on the last live measurement (25 failures). We do not promise 100%.
 - **sUNC:** an own test suite written from the public contract lives in `scripts/sunc_own.lua` (79 tests); its score is not published yet.
 - `debug.setconstant` and `debug.setupvalue` are implemented as natives with a GC write barrier, but are still **experimental**: validated offline only, not yet on a live client.
 - Functions that need native code not yet written (`hookfunction`, `getconnections`, `getproto`, etc.) are listed in [docs/limitations.md](docs/limitations.md).
