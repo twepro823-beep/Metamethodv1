@@ -137,4 +137,44 @@ are registered through a data table), so the value must be read from a live
 2.749 session. The `accepted without EvaluatePlayerDeviceTrust` string suggests
 the flag-off path accepts the player without evaluation.
 
+## 9. 2.749 (24086) at a glance
+
+What carries over to the newest x86_64 build, measured on the payload file:
+
+| Item | 2.742 (3222) | 2.749 (24086) |
+|---|---|---|
+| `L->global` / `registryfree` | `0x18` / `0x630` | `0x48` / `0x628` |
+| Bit-clear sites | `0x2719f5b` (30), `0x35fb476`+`0x36019e0` (28) | `0x23fcc8f` (30), `0x343d0b6`+`0x3443839` (28) |
+| Bytecode versions accepted | `[3..14]`, types `[1..3]` | `[3..14]`, types `[1..3]` |
+| `LsbOptimizationDetail` string | `0x25d57c` (code xrefs) | `0x271c03` (data table only) |
+| `Bytecode Auth Check...` string | `0x32b516` | `0x34871b` |
+| `Crash147727ReportPerMyriad` string | `0x2cd75f` | `0x2e65e3` |
+| PlayerDeviceTrust cluster | absent | present (§8) |
+
+The three-AND mechanism for the security bits is unchanged; the verifier and
+crash-report machinery is present but its flags are only reachable at runtime
+on 2.749. Cordial's store on this machine holds 2.749.0.1427, the newest
+x86_64 build (2.750 ships arm64 only - see `builds/2750.md`).
+
+### Fields proven live while testing the executor on 2.749
+
+- `luaD_call` is `0x246d23c`: it starts with the same prologue as the 3222
+  `luaD_call` (`55 48 89 e5 41 57 41 56 41 55 41 54 53 50`) and was entered
+  ~2.6k times in 6 s. The resolver's old heuristic had picked `0x276f742`,
+  which is entered 0 times - the counter enumeration (`LUARIA_CONTAR=1`) is
+  what proved it cold.
+- `nCcalls` is at `L+0x18` (the increment inside `luaD_call`), `top` at
+  `+0x60`, `stack_last` at `+0x40`.
+- `TValue.tt` stays at `+0xc`, but the tag enum changed: a function is `7`
+  (3222 uses `8`), measured by dumping the loaded closure's TValue. The
+  number tag remains `3`.
+- The native block has no derived profile for this build: applying the 3222
+  addresses to 2.749 killed the client, so it is refused when the payload is
+  2.749.
+- A killed exec (SIGTERM) can leave every client thread ptrace-stopped
+  (`T`, `TracerPid: 0`); `kill -CONT` recovers it. The CLI should detach on
+  SIGTERM.
+
+
+
 
