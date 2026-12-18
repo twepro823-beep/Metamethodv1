@@ -107,6 +107,17 @@ shows `TracerPid` != 0 for the attached threads, and `ptrace_scope` must be 0
 (or the tracer must be a parent) for the attach to work at all. Between
 executions the threads are detached and `TracerPid` returns to 0.
 
+Crashpad, the crash reporter linked into the payload, also carries a
+ptrace-scope probe: the string
+`PtraceScope crashpad::(anonymous namespace)::GetPtraceScope()` sits at
+`0x254b39` (the function name starts at `0x254b66`) inside a block of
+crashpad symbol-name strings. It has no code or data xref in the 3222 payload
+(`metamethod-offsets refs 0x254b66` -> 0 callers, 0 data refs), so it was not
+followed further. On Linux this probe reads
+`/proc/sys/kernel/yama/ptrace_scope`; Yama has to be disabled for the
+gdb/`/proc/<pid>/mem` work anyway, so it does not distinguish a normal run
+from an attached one by itself.
+
 ## 8. PlayerDeviceTrust (2.747+) - mapped on 24086
 
 The 2.749 payload (24086) contains a device-trust cluster that the 3222 payload
@@ -174,6 +185,85 @@ x86_64 build (2.750 ships arm64 only - see `builds/2750.md`).
 - A killed exec (SIGTERM) can leave every client thread ptrace-stopped
   (`T`, `TracerPid: 0`); `kill -CONT` recovers it. The CLI should detach on
   SIGTERM.
+- Live flag globals on 3222 (constructor-default method, read from the running
+  client): `LsbOptimizationDetail` @ `0x744eb08` = 0,
+  `LockViolationScriptCrash` @ `0x7451e68` = 0,
+  `RuntimeInjectorTelemetryThrottleHundredthsPercent` @ `0x732f4f8` = 10000
+  (100%, see §11). The device-integrity accessor
+  (`0x1ea7848`) never runs under Mocktail (gdb breakpoint on `+0x1ea79cf`:
+  0 hits in 150 s on a mapped, joining client), so attestation is a
+  real-device vector.
+
+## 10. IntegrityCheckedProcessor - integrity entry queue (3222)
+
+Five instantiations of `IntegrityCheckedProcessor::onRemoteEventFromClient`
+are in the 3222 payload. They were located by matching the call sites of the
+event strings against `.eh_frame` FDE ranges (the payload is stripped):
+
+| FDE range | size |
+|---|---|
+| `0x44b787c..0x44b85f0` | `0xd74` |
+| `0x4544830..0x454631e` | `0x1aee` |
+| `0x456b116..0x456b964` | `0x84e` |
+| `0x45852fe..0x4586089` | `0xd8b` |
+| `0x56f953e..0x56fa878` | `0x133a` (also contains AnalyticsService strings) |
+
+All five reference the same event vocabulary (string addresses, `.rodata` is
+identity-mapped):
+
+- `FailedToDeserializeBatchEvent` `0x3e3cef`
+- `IntegrityQueueExceeded` `0x23f5b0`
+- `NotTrustedPlayerEntryTooLarge` `0x2cc51f` (the trusted variant is the
+  suffix at `0x2cc522`/`0x457087`, selected by length `0x1a` vs `0x1d`)
+- `NotTrustedPlayerFailedToDeserialize` `0x2944bd`
+- `TooManyEntriesInRemoteEvent` `0x4a9b5e`
+- `TrustedPlayerEntryTooLarge` `0x2cc522`/`0x457087`
+- `TrustedPlayerFailedToDeserialize` `0x2944c0`/`0x30304f`
+
+The `[DFLog::IntegrityCheckedProcessor]` log lines (`0x23f5c7`, `0x25c467`,
+`0x38fe99`, `0x40046e`) spell out the per-player policy:
+
+- `onRemoteEventFromClient entered, processor: {} playerId: {}`
+- `player trusted, direct add, processor: {} userId: {}`
+- `player integrity for processor: {} userId: {} is untrusted, ignoring entry`
+- `player integrity for userId: {} is unknown, allowing due to override`
+
+The entry queue is a bounded per-player list at `processor+0x2c8` (node
+element `0x20` bytes, running count incremented at `node+0x20`). Its capacity
+comes from a virtual call (`vcall *0x18`). When `size >= capacity` the code
+takes a random index (`divq 0x20(%r12)`, i.e. `rand % count`), overwrites that
+slot with the new entry when the index is in range, and then emits
+`IntegrityQueueExceeded` (e.g. at `0x44b81f6`). That is reservoir-style
+replacement of a full queue, not a hard rejection.
+
+The shared emitter is `0x44bedd9`: `(channel_ptr, channel_len, message,
+message_len, throttle)`, where `throttle` is in hundredths of a percent.
+`0x2710` (10000) skips the roll entirely; otherwise it emits only when
+`rand() % 10000 < throttle` (`0x44bee15..0x44bee40`). Every
+`IntegrityQueueExceeded` call site passes `0x2710`.
+
+Caveat: the function name is the server receive path and this is shared engine
+code. Its presence in `libroblox.so` does not prove it runs in the client;
+it is documented as a surface, not a client-side detection.
+
+## 11. Runtime injector telemetry throttle flag (3222)
+
+`RuntimeInjectorTelemetryThrottleHundredthsPercent` is at `0x21c5ad`
+(length `0x31`). Its registration block is at `0x2edff36`:
+
+- value global `0x732f4f8` initialised to `0x2710` (10000 = 100%);
+- name pointer stored at `0x732f500`, length `0x31` at `0x732f508`;
+- callback `0x2ed6dd0` stored at `0x732f510`; the callback tail-jumps to
+  `0x2246444` with `(rdi=0x79a9478, rsi=name, rdx=&value, ecx=2, r8d=3)`.
+
+Read live from the running client (pid 174608, payload base
+`0x7ff798580000`): `0x732f4f8` = `10000`, the name pointer resolves to
+`base+0x21c5ad`, the length is `0x31` and the callback to `base+0x2ed6dd0`.
+Only the registration block references the value directly; consumers go
+through the hash-keyed flag registry, so there are no static consumer xrefs.
+The unit (hundredths of a percent, 10000 = 100%) is the same convention the
+throttled emitter in §10 uses, which is consistent with telemetry being
+rate-limited by this flag, though the link between the two is not proven.
 
 
 
