@@ -268,3 +268,28 @@ rate-limited by this flag, though the link between the two is not proven.
 
 
 
+
+## 12. Integrity-cluster strings triaged (3222)
+
+Several strings found while mapping the integrity cluster are not separate
+detection vectors. Each was checked with `metamethod-offsets refs` and the
+referencing code:
+
+- `Restored data doesn't match checksum` `0x23983d` is a zstd error name
+  (`ZSTD_error_checksum_wrong`), reached through the zstd error-string jump
+  table around `0x306f7xx`. Its neighbours are `Corrupted block detected`,
+  `Version not supported`, `Frame requires too much memory for decoding`,
+  `Unsupported max Symbol Value : too large`, and so on.
+- `ModifiedState` `0x23ec04` is a reflected property name: its only data ref
+  `0x1e5ad80` passes it as a name argument to `0x35993f0` with a descriptor
+  at `0x741ac80`.
+- `StreamingEnabledIntegrityMode` `0x269ae5` is one entry in a descriptor
+  table (stored at `0x76c1a08`), not a flag with a value global.
+- `Integrity Mode: ` `0x25e49e` is a log prefix: at `0x26911f2` it is
+  concatenated (`0x4a1f95a`) with `StreamingIntegrityMode` (`0x48fdab`) and
+  logged (`0x26808a4`). `StreamingIntegrityMode` is consulted by name at
+  `0x65c815e`/`0x65c84ca` (`0x23abb5e`) and `0x4a26874` (`0x24c79c8`); its
+  values and what they enable were not traced here.
+- `integrity_check` `0x2394e5` and
+  `engine_telemetry_batch_checksum.proto` `0x23a249` have no code or data
+  xrefs in this payload.
