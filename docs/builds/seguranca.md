@@ -128,6 +128,22 @@ Desmontado no 3222, o reader busca dois estados por `0x35afa70` (índices 2 e 3)
 via `0x473db4c`, e lê `L->global` (`+0x18`), `[G+0x630]` e `shr 28`: os três bits
 reduzidos a `0..7`. É exatamente o campo descrito abaixo.
 
+O reader não é a entrada da função: ela começa em `0x473dbde` (o `0x473dbe9` é
+só onde a desmontagem começou). Com o endereço certo, a tabela de xrefs mostra
+**um** chamador, `0x6509023`, e ali está o caminho de telemetria no próprio 3222:
+
+```
+call 0x46c5108            ; obtém o objeto de estado
+test rax,rax ; je ...
+mov  rdi,rax
+call 0x473dbde            ; reader -> bits em eax
+mov  [rbx+0x60],eax        ; guarda o resultado no objeto (PingItem+0x60)
+```
+
+É o mesmo formato do achado externo (`PingItem+96`), no nosso payload. Antes, o
+endereço errado fazia o xrefs responder zero chamadores e a conclusão era
+"alcançado indiretamente".
+
 Um RE externo (build da classe 0.746, `registryfree=0x628`) fechou o caminho até
 o servidor:
 
