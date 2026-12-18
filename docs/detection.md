@@ -293,3 +293,49 @@ referencing code:
 - `integrity_check` `0x2394e5` and
   `engine_telemetry_batch_checksum.proto` `0x23a249` have no code or data
   xrefs in this payload.
+
+## 13. Client device-integrity API surface (AccountProtocol) - 3222
+
+The payload registers a script-facing API table around `0x76d1368` that binds
+device-integrity calls to `RBX::IAccountProtocol`.
+
+| descriptor | name (string VA) | registered as | native callback |
+|---|---|---|---|
+| `0x76d1368` | `GetDeviceIntegrityToken` (`0x31097d`) | `Function` (`0x453a38`) via `0x2e93926` | `0x6798432` |
+| `0x76d1408` | `GetDeviceIntegrityTokenYield` (`0x310995`) | `YieldFunction` (`0x3fc736`) via `0x2e93926` | `0x679852c` |
+| `0x76d14a0` | `DeviceAccessTokenAvailable` (`0x528852`) | via `0x6794498` | `0x679871a` |
+| `0x76d1538` | `GetDeviceAccessToken` (`0x4808ab`) | via `0x6794498` | - |
+| `0x76d15d0` | `GetCredentialsHeaders` (`0x3d5170`) | via `0x6794594` | - |
+
+The callbacks obtain a singleton through `0x2431e16` (lazy-init guard
+`0x7640740`, object `0x7640718`) and dispatch through virtual slots `*0x20`
+(token), `*0x28` (availability), `*0x30` (yield variant) and `*0x40`
+(access token / credential headers). Read live from the running client, the
+singleton's typeinfo names
+`RBX::Subsystem<RBX::IAccountProtocol, true>::startup<RBX::SubsystemDefaultFactory<RBX::IAccountProtocol>>(void)::SubsystemHandleImplForT`,
+so the backing interface is `IAccountProtocol`.
+
+Related names in the payload: the JNI entry points
+`Java_com_roblox_universalapp_account_JNIAccountProtocol_getGetIntegrityTokenMethodName`
+(`0xde27`) and `..._getDeviceIntegrityAvailableMethodName` (`0xde7e`), and the
+C++ symbols `AccountProtocolCore::getDeviceIntegrityToken`,
+`getDeviceIntegrityTokenYield` and `deviceIntegrityAvailable`.
+
+Only the registration block itself references the descriptor table
+(`0x1ea6e4f`, `0x1ea6ea7`, `0x1ea772e`), so which Luau environment receives
+these functions is not established statically. The async token path is gated
+by `EnableAsyncDeviceIntegrityTokenRetreival` (`0x26aa31`): its accessor
+(`0x1ea7848`) never ran under Mocktail (0 breakpoint hits at `+0x1ea79cf`
+in 150 s on a mapped, joining client), so the real-device behaviour remains
+unmeasured.
+
+## 14. StreamingIntegrityMode is a Workspace property
+
+`StreamingIntegrityMode` (`0x48fdab`) is not a hidden flag: the payload has
+`RBX::Reflection::EnumDesc<RBX::Enums::StreamingIntegrityMode>` (`0xbf83e8`)
+and `RBX::Reflection::EnumPropDescriptor<RBX::Workspace, ...>` (`0xc6c349`,
+`0xc6c3a2`, `0xc6c42a`). It is a normal Workspace property, logged as
+`Integrity Mode: <value>` (`0x26911f2`) and reported numerically as
+`StreamingIntegrityMode_%d` (`0x5966bc`). The `_serverStreamingIntegrityMode`
+and `ServerStreamingIntegrityMode` strings are its server-side counterparts.
+What each enum value enables on the client was not traced here.
