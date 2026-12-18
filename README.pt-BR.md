@@ -9,7 +9,7 @@
   <a href="https://github.com/twepro823-beep/Metamethodv1/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/twepro823-beep/Metamethodv1/actions/workflows/ci.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="Licença: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
   <a href="https://github.com/twepro823-beep/Metamethodv1/releases"><img alt="Release" src="https://img.shields.io/github/v/release/twepro823-beep/Metamethodv1"></a>
-  <img alt="UNC" src="https://img.shields.io/badge/UNC-58%2F83-informational.svg">
+  <img alt="UNC" src="https://img.shields.io/badge/UNC-87%25-informational.svg">
 </p>
 
 <p align="center">
@@ -29,7 +29,7 @@ Executa Luau dentro do cliente Roblox Android x86_64 rodando no Mocktail no Linu
 
 ## Status
 
-- **UNC: 58/83** na última medição (25 falhas). Não prometemos 100%.
+- **UNC: 87%** na última medição. Não prometemos 100%.
 - **sUNC:** não medido publicamente.
 - `debug.setconstant` e `debug.setupvalue` existem como nativas com barreira do GC, mas ainda são **experimentais**: validadas só offline, ainda não em cliente real.
 - Funções que dependem de código nativo ainda não existente (`hookfunction`, `getconnections`, `getproto`, etc.) estão listadas em [docs/pt-BR/limitations.md](docs/pt-BR/limitations.md).

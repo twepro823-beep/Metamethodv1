@@ -67,6 +67,45 @@ A release pública fixada em `tools/luau.sh` é a **0.735** (commit
 sozinha não explica o bit 30 caindo: ele é apagado num caminho de
 hash/assinatura do próprio load (`0x2719f5b` no 3222).
 
+## Monitor contínuo
+
+Os três pontos do motor (antes, depois do load, depois da call) perdem uma
+violação que caia e volte antes do fim da execução. O monitor
+(`violacoes::Monitor`) amostra `G + registryfree` numa thread do host a cada
+`LUARIA_MONITOR_MS` ms (padrão 5) enquanto o chunk roda e registra a primeira
+leitura, cada transição dos três bits e um resumo por estado:
+
+```
+monitor: violations 0x7(0x7000525d) at 0 ms (clean)
+monitor: violations 0x3(0x30005260) at 14 ms (bytecode-sig)
+monitor: violations 0x7(0x70005578) at 61 ms (clean)
+monitor: 812 samples, states: 0x7(798), 0x3(14); registry index 0x525d -> 0x5578
+```
+
+O índice muda a cada alocação e não é evento: a transição é decidida só pelos
+três bits. O monitor **só lê**: durante a execução a VM escreve no mesmo dword,
+e um read-modify-write nosso poderia reverter o índice da free-list entre a
+leitura e a escrita. A restauração continua depois da call, com as threads
+paradas, em `Motor::restaurar_violacoes`.
+
+A janela do monitor é maior que a chamada remota: o embrulho do script faz
+`coroutine.yield()` e agenda o corpo com `task.defer`, então o script roda no
+escalonador do jogo depois que a call retorna e o hook é solto. Por isso o
+monitor é colhido só depois de `LUARIA_MONITOR_CAUDA_MS` (padrão 2000 ms) de
+amostragem com o jogo já rodando. Uma execução de 2 s rende ~400 amostras na
+janela inteira.
+
+## Limpeza final
+
+Depois da cauda, com as threads paradas de novo, `Motor::limpar_violacoes_final`
+devolve os três bits a `0x7` por read-modify-write que preserva o índice da
+free-list, cobrindo também violações que já existiam antes do chunk (o restore
+por referência não as toca de propósito). Medido ao vivo: o exec começa em
+`0x7`, o load derruba o bit 30, a execução derruba o bit 28 por volta de 5 ms,
+e a limpeza final devolve `0x7(0x70005184)` sem mexer no índice. É escrita, não
+prevenção: se o anti-cheat lê o bit no meio da execução, a limpeza posterior não
+desfaz a leitura. `LUARIA_LIMPAR_VIOLACOES=0` desliga.
+
 ## Restauração por read-modify-write
 
 `violacoes::ligar_bits` lê o dword, faz `or` só no nibble alto e grava de volta:
@@ -83,8 +122,65 @@ terminou Ok). Cada restauração vira uma linha
 O reader que faz AND entre as duas VMs começa em `0x473dbe9` no 3222.
 `luaria-offsets refs <so> <va>` (nova tabela de xrefs) mostra **zero** chamadores
 diretos e **zero** referências de dados a esse endereço: ele é alcançado de
-forma indireta (callback/vtable), então se Roblox reporta os bits ao backend
-continua **não provado**.
+forma indireta (callback/vtable).
+
+Desmontado no 3222, o reader busca dois estados por `0x35afa70` (índices 2 e 3)
+via `0x473db4c`, e lê `L->global` (`+0x18`), `[G+0x630]` e `shr 28`: os três bits
+reduzidos a `0..7`. É exatamente o campo descrito abaixo.
+
+Um RE externo (build da classe 0.746, `registryfree=0x628`) fechou o caminho até
+o servidor:
+
+- os bits 28/29/30 ficam em `global_State+1576` (`0x628` naquele build);
+- o único coletor é `sub_42D5EC8`, cujo único chamador é o construtor do
+  `RBX::Network::Replicator::PingItem` (`sub_609EECA`), que guarda o resultado
+  em `PingItem+96`;
+- o serializador do PingItem (`sub_609F2CC`) grava `[+64] ^ [+96]` no pacote:
+  o estado vai mascarado por XOR com o timestamp do ping, dentro do ping normal
+  de replicação cliente→servidor.
+
+Endereços desse build, não deste. Conclusão que vale para qualquer um: se os
+bits estiverem sujos no instante da leitura, o valor viaja para o servidor pelo
+ping. Por isso a correção certa é impedir a queda do bit, não só limpá-la depois.
+
+## Desarmar os sites que apagam os bits
+
+`seguranca.rs` acha os ANDs que apagam os bits sem símbolo: o imediato é a
+máscara (`0xBFFF_FFFF` apaga 30, `0xEFFF_FFFF` apaga 28, `0xDFFF_FFFF` apaga 29)
+e o deslocamento é o `registryfree` do payload; a instrução é validada com
+iced-x86. `Motor::desarmar_seguranca` troca cada uma por um NOP de 10 bytes,
+com as threads paradas, só quando os bytes atuais batem com o arquivo do
+payload (payload novo nunca é patchado às cegas) e de forma idempotente.
+`LUARIA_DESARMAR_SEGURANCA=0` desliga.
+
+Medido ao vivo no 3222 com um script de 200 ms que antes derrubava o bit 28
+(~5 ms depois do início):
+
+```
+antes:  monitor: violations 0x6(…) at 5 ms (vm-operand), resto 0x6
+depois: security sites disarmed: 3/3 (bits no longer cleared)
+        monitor: 408 samples in 2070 ms, all clean (0x7)
+```
+
+Nos três sites do 3222 as flags do AND são sobrescritas antes de qualquer
+desvio (`jmp` logo depois ou `mov`/`cmp` que regravam as flags), então o NOP
+não muda fluxo.
+
+## Bytecode Auth Check
+
+A string `"Bytecode Auth Check missing or wrong version."` existe no 3222 em
+`.rodata` (`0x32b516`). No x86_64 ela é usada em dois pontos, ambos com a mesma
+checagem:
+
+```
+cmpq $0x0,0x3898(%r14)    ; o objeto do auth check
+je   <throw>
+```
+
+(`0x64185f7` → `0x64199f5` e `0x641c7bc` → `0x641c84d`). No 0.746 arm64 do
+Discord o mesmo check é `ldr x8,[x20+0x3b48]; cbz x8, throw`. O campo é o objeto
+de autenticação de bytecode do cliente; se ele sumir, o cliente lança essa
+exceção. Nas execuções validadas ele não dispara.
 
 ## Bit 29 (`gc-object`)
 

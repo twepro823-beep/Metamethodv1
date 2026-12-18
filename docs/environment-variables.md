@@ -39,5 +39,10 @@ Every variable the code reads. None is required.
 | `LUARIA_VIOLACOES` | Always logs the security-bit line (`violations: antes=… load=… fim=…`), even when clean |
 | `LUARIA_RESTAURAR_VIOLACOES` | on; `0` disables the read-modify-write restore of the security bits after the load and the call |
 | `LUARIA_REGISTRY_FREE` | Offset (hex) of `registryfree` in `global_State`, for a build not yet measured |
+| `LUARIA_MONITOR` | on; `0` disables the continuous security-bit monitor that samples while the chunk runs |
+| `LUARIA_MONITOR_MS` | Sampling interval of the monitor in milliseconds (default `5`) |
+| `LUARIA_MONITOR_CAUDA_MS` | How long the monitor keeps sampling after the remote call returns (default `2000`): the script body is scheduled with `task.defer` and runs after it |
+| `LUARIA_LIMPAR_VIOLACOES` | on; `0` disables the final clean pass that re-lights every downed security bit after the exec (threads stopped, registry index preserved) |
+| `LUARIA_DESARMAR_SEGURANCA` | on; `0` disables NOP-ing the payload sites that clear the security bits, so the bits stay set during the whole execution |
 
 Log markers such as `LUARIA_FS`, `LUARIA_CLIP`, `LUARIA_ERRO` and `LUARIA_PLAYER` are lines the script prints for the UI, not environment variables.

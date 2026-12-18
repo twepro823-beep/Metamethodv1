@@ -39,5 +39,10 @@ Todas as variáveis lidas pelo código. Nenhuma é obrigatória.
 | `LUARIA_VIOLACOES` | Mostra sempre a linha dos bits de segurança (`violations: antes=… load=… fim=…`), mesmo limpo |
 | `LUARIA_RESTAURAR_VIOLACOES` | Ligado; `0` desliga a restauração read-modify-write dos bits de segurança depois do load e da chamada |
 | `LUARIA_REGISTRY_FREE` | Offset (hex) de `registryfree` no `global_State`, para build ainda não medida |
+| `LUARIA_MONITOR` | Ligado; `0` desliga o monitor contínuo dos bits de segurança que amostra enquanto o chunk roda |
+| `LUARIA_MONITOR_MS` | Intervalo de amostragem do monitor em milissegundos (padrão `5`) |
+| `LUARIA_MONITOR_CAUDA_MS` | Quanto o monitor continua amostrando depois que a chamada remota retorna (padrão `2000`): o corpo do script é agendado com `task.defer` e roda depois dela |
+| `LUARIA_LIMPAR_VIOLACOES` | Ligado; `0` desliga a limpeza final que re-liga todo bit de segurança apagado depois da execução (threads paradas, índice do registry preservado) |
+| `LUARIA_DESARMAR_SEGURANCA` | Ligado; `0` desliga o NOP nos sites do payload que apagam os bits de segurança, mantendo os bits de pé durante toda a execução |
 
 Marcadores de log do tipo `LUARIA_FS`, `LUARIA_CLIP`, `LUARIA_ERRO` e `LUARIA_PLAYER` são linhas que o script imprime para a UI, não variáveis de ambiente.

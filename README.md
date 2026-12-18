@@ -14,7 +14,7 @@
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
   <a href="https://github.com/twepro823-beep/Metamethodv1/releases"><img alt="Release" src="https://img.shields.io/github/v/release/twepro823-beep/Metamethodv1"></a>
   <img alt="Rust" src="https://img.shields.io/badge/rust-stable-orange.svg">
-  <img alt="UNC" src="https://img.shields.io/badge/UNC-58%2F83-informational.svg">
+  <img alt="UNC" src="https://img.shields.io/badge/UNC-87%25-informational.svg">
 </p>
 
 <p align="center">
@@ -45,10 +45,11 @@ The project ships a webview UI (served over a local HTTP server on `127.0.0.1`),
 
 ## Status
 
-- **UNC: 70/83** on the last live measurement (25 failures). We do not promise 100%.
+- **UNC: 87%** on the last live measurement. We do not promise 100%.
 - **sUNC:** an own test suite written from the public contract lives in `scripts/sunc_own.lua` (79 tests); its score is not published yet.
-- `debug.setconstant` and `debug.setupvalue` are implemented as natives with a GC write barrier, but are still **experimental**: validated offline only, not yet on a live client.
-- Functions that need native code not yet written (`hookfunction`, `getconnections`, `getproto`, etc.) are listed in [docs/limitations.md](docs/limitations.md).
+- `debug.setconstant` and `debug.setupvalue` are implemented as natives with a GC write barrier and were validated live on payload 3222 (constant read back, upvalue replaced); `setconstant` still requires the new constant to have the same type as the old one.
+- Natives that need runtime hooks (`hookfunction`, `restorefunction`, `getconnections`, `getproto(s)`, `debug.getstack`/`setstack`, ...) are implemented natively on payload 3222; live validation in specific games is ongoing. The exact list of what is pending is in [docs/limitations.md](docs/limitations.md).
+- **Detection hardening:** the Luau security bits (`global_State.registryfree` high nibble, the value the client reports to the server through the replication ping) are sampled continuously while a script runs, the payload sites that clear them are disarmed in memory before execution, and a final pass restores them. See [docs/detection.md](docs/detection.md).
 - The engine only works with the client build it was validated against. When Roblox updates the client, the engine refuses to run instead of executing wrong code until it is measured again.
 
 ## Requirements
@@ -152,6 +153,7 @@ cd assets/ui && npm ci && npm run build
 | `crates/metamethod/src/opcodes.rs` | Luau dump reading and opcode translation |
 | `crates/metamethod/src/hook.rs`, `nativas.rs` | x86-64 stub and client natives |
 | `crates/metamethod/src/ponte*.rs` | host-game channel (shared-memory ring) |
+| `crates/metamethod/src/violacoes.rs`, `seguranca.rs` | security-bit monitor and hardening of the payload detection sites |
 | `crates/metamethod/src/prelude.rs`, `assets/prelude.lua` | executor API |
 | `crates/metamethod/src/bin/ui_web.rs`, `bin/ui_web/` | webview UI, local server, state and API |
 | `crates/metamethod/src/bin/ui.rs` | pure GTK4 UI (`metamethod-gtk` binary, fallback) |
@@ -159,7 +161,7 @@ cd assets/ui && npm ci && npm run build
 | `assets/ui/` | UI HTML, CSS and JS |
 | `scripts/` | Lua test scripts and the UNC test |
 | `tools/` | build, installation, integration tests |
-| `docs/` | architecture, environment variables, limitations, how to contribute |
+| `docs/` | architecture, environment variables, detection map, limitations, how to contribute |
 
 ## Contributing
 
